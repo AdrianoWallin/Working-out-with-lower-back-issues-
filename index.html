@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SpineGuard Strength — L4-S1 Disc-Safe 6-Day Workout Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            slate: { 850: '#151e2e', 925: '#0b111e', 950: '#070b14' }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #070b14;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Anatomical SVG Keyframe Animations (Smooth & Clear) */
+    @keyframes kgLegPress {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-22px, 12px); }
+    }
+    @keyframes kgBenchPress {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-24px); }
+    }
+    @keyframes kgRowPull {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-10px, -22px); }
+    }
+    @keyframes kgSeatedPress {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-24px); }
+    }
+    @keyframes kgSplitSquat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(20px); }
+    }
+    @keyframes kgCurl {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-82deg); }
+    }
+    @keyframes kgPushdown {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(64deg); }
+    }
+    @keyframes kgCalfPress {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(11px, -5px); }
+    }
+    @keyframes kgLegExt {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-72deg); }
+    }
+    @keyframes kgLegCurl {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(68deg); }
+    }
+    @keyframes kgPullup {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-22px); }
+    }
+    @keyframes kgPulldown {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(24px); }
+    }
+    @keyframes kgLateral {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-74deg); }
+    }
+    @keyframes kgBridge {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-22deg); }
+    }
+    @keyframes kgPallof {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(26px); }
+    }
+    @keyframes kgBirdDogArm {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-82deg); }
+    }
+    @keyframes kgBirdDogLeg {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(80deg); }
+    }
+    @keyframes kgDeadBugLeg {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(28px); }
+    }
+    @keyframes kgCurlUp {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-11deg); }
+    }
+    @keyframes kgWalkA {
+      0%, 100% { transform: rotate(-18deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes kgWalkB {
+      0%, 100% { transform: rotate(18deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    @keyframes kgShrug {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-11px); }
+    }
+    @keyframes kgHinge {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-28deg); }
+    }
+    @keyframes kgSkullcrusher {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-78deg); }
+    }
+    @keyframes kgBreathe {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(1.22); opacity: 1; }
+    }
+    @keyframes kgSpineGlow {
+      0%, 100% { opacity: 0.85; stroke-width: 5.5; }
+      50% { opacity: 1; stroke-width: 7; }
+    }
+    @keyframes kgArrowPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    .anim-leg-press { animation: kgLegPress 3s ease-in-out infinite; }
+    .anim-bench { animation: kgBenchPress 2.6s ease-in-out infinite; }
+    .anim-row { animation: kgRowPull 2.4s ease-in-out infinite; }
+    .anim-press { animation: kgSeatedPress 2.6s ease-in-out infinite; }
+    .anim-split { animation: kgSplitSquat 2.8s ease-in-out infinite; }
+    .anim-curl { animation: kgCurl 2.5s ease-in-out infinite; }
+    .anim-pushdown { animation: kgPushdown 2.4s ease-in-out infinite; }
+    .anim-calf { animation: kgCalfPress 2.2s ease-in-out infinite; }
+    .anim-leg-ext { animation: kgLegExt 2.6s ease-in-out infinite; }
+    .anim-leg-curl { animation: kgLegCurl 2.6s ease-in-out infinite; }
+    .anim-pullup { animation: kgPullup 2.8s ease-in-out infinite; }
+    .anim-pulldown { animation: kgPulldown 2.6s ease-in-out infinite; }
+    .anim-lateral { animation: kgLateral 2.6s ease-in-out infinite; }
+    .anim-bridge { animation: kgBridge 2.8s ease-in-out infinite; }
+    .anim-pallof { animation: kgPallof 2.6s ease-in-out infinite; }
+    .anim-bd-arm { animation: kgBirdDogArm 3.2s ease-in-out infinite; }
+    .anim-bd-leg { animation: kgBirdDogLeg 3.2s ease-in-out infinite; }
+    .anim-db-leg { animation: kgDeadBugLeg 3s ease-in-out infinite; }
+    .anim-curlup { animation: kgCurlUp 3.2s ease-in-out infinite; }
+    .anim-walk-a { animation: kgWalkA 1.6s ease-in-out infinite; }
+    .anim-walk-b { animation: kgWalkB 1.6s ease-in-out infinite; }
+    .anim-shrug { animation: kgShrug 2.2s ease-in-out infinite; }
+    .anim-hinge { animation: kgHinge 3s ease-in-out infinite; }
+    .anim-skull { animation: kgSkullcrusher 2.6s ease-in-out infinite; }
+    .anim-breathe { animation: kgBreathe 4s ease-in-out infinite; transform-origin: center; }
+    .spine-bar { animation: kgSpineGlow 2.4s ease-in-out infinite; }
+    .arrow-cue { animation: kgArrowPulse 1.8s ease-in-out infinite; }
+
+    /* Interactive Playback Controls */
+    .anim-paused * { animation-play-state: paused !important; }
+    .anim-slow * { animation-duration: 5.2s !important; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-slate-950/92 backdrop-blur-md">
+    <div class="mx-auto max-w-5xl px-4 py-3">
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-500 shadow-lg shadow-emerald-950/50">
+            <svg class="h-6 w-6 text-slate-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v20" />
+              <rect x="8" y="4" width="8" height="3" rx="1.5" fill="currentColor" />
+              <rect x="7.5" y="9.5" width="9" height="3" rx="1.5" fill="currentColor" />
+              <rect x="8" y="15" width="8" height="3" rx="1.5" fill="currentColor" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1 class="text-base font-extrabold tracking-tight text-white sm:text-lg">SpineGuard Strength</h1>
+              <span class="rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
+                L4–S1 Disc-Safe
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400">6-Day Gym Split • Anatomical Animations &amp; Neutral-Spine Protocol</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="flareup-toggle-btn"
+            onclick="toggleFlareUpMode()"
+            class="flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-amber-500/50"
+          >
+            <span id="flareup-dot" class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+            <span id="flareup-label">Standard Mode</span>
+          </button>
+
+          <button
+            onclick="toggleTimerModal(true)"
+            class="flex items-center gap-1.5 rounded-xl border border-cyan-500/40 bg-cyan-500/10 px-3 py-2 text-xs font-semibold text-cyan-300 transition hover:bg-cyan-500/20"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="13" r="8" /><path d="M12 9v4l2.5 2.5" /><path d="M9 2h6" />
+            </svg>
+            <span id="header-timer-badge">Timer</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Flare-Up Mode Active Banner -->
+      <div id="flareup-banner" class="mt-2.5 hidden rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-200">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span><strong>Flare-Up Mode ON:</strong> Working sets capped at 2–3 lighter sets, RPE ≤ 6, zero spinal loading, and extra decompression breaks.</span>
+          <button onclick="toggleFlareUpMode()" class="font-bold underline hover:text-white">Restore Full Volume</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day Selector Tabs -->
+    <nav class="border-t border-slate-800/80 bg-slate-925/95">
+      <div id="day-tabs-container" class="mx-auto flex max-w-5xl items-center gap-1.5 overflow-x-auto px-4 py-2 no-scrollbar"></div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="mx-auto max-w-5xl px-4 pb-28 pt-5">
+    <div id="toast-box" class="pointer-events-none fixed bottom-20 left-1/2 z-50 -translate-x-1/2 transform opacity-0 transition-all duration-300">
+      <div class="rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-2.5 text-xs font-semibold text-emerald-300 shadow-2xl backdrop-blur-md">
+        <span id="toast-msg">Saved</span>
+      </div>
+    </div>
+    <div id="app-view"></div>
+  </main>
+
+  <!-- Floating Mini Timer Bar -->
+  <div id="floating-timer-bar" class="fixed bottom-4 left-1/2 z-40 hidden w-[92%] max-w-md -translate-x-1/2 rounded-2xl border border-cyan-500/40 bg-slate-900/95 px-4 py-2.5 shadow-2xl backdrop-blur-md">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75"></span>
+          <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyan-500"></span>
+        </span>
+        <div>
+          <div id="floating-timer-label" class="text-[11px] font-medium text-slate-400">Hold / Rest Timer</div>
+          <div id="floating-timer-display" class="font-mono text-lg font-extrabold text-cyan-300">00:20</div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="toggleTimerPause()" id="floating-pause-btn" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700">Pause</button>
+        <button onclick="resetTimer()" class="rounded-lg bg-slate-800 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:bg-slate-700">Reset</button>
+        <button onclick="toggleTimerModal(true)" class="rounded-lg bg-cyan-500/20 px-2.5 py-1.5 text-xs font-semibold text-cyan-300 hover:bg-cyan-500/30">Open</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rest & Hold Countdown Timer Modal (with SVG Progress Ring) -->
+  <div id="timer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-sm rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-white">Hold &amp; Rest Timer</h3>
+          <p class="text-[11px] text-slate-400">Audio chime at 00:00 • 20s planks &amp; rest intervals</p>
+        </div>
+        <button onclick="toggleTimerModal(false)" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+
+      <div class="relative mx-auto my-5 flex h-44 w-44 items-center justify-center">
+        <svg class="h-full w-full -rotate-90" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#1e293b" stroke-width="8" />
+          <circle id="modal-timer-ring" cx="60" cy="60" r="52" fill="none" stroke="#10b981" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="0" class="transition-all duration-300" />
+        </svg>
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+          <span id="modal-timer-context" class="max-w-[110px] truncate text-[10px] font-bold uppercase tracking-wider text-emerald-400">Plank Hold</span>
+          <span id="modal-timer-display" class="font-mono text-4xl font-extrabold text-white">00:20</span>
+        </div>
+      </div>
+
+      <div class="mb-4 grid grid-cols-4 gap-2">
+        <button onclick="startPresetTimer(20, 'Plank / Core Hold')" class="rounded-xl border border-emerald-500/40 bg-emerald-500/10 py-2 text-xs font-bold text-emerald-300 hover:bg-emerald-500/20">20s</button>
+        <button onclick="startPresetTimer(30, 'Decompression Hold')" class="rounded-xl border border-slate-700 bg-slate-800 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700">30s</button>
+        <button onclick="startPresetTimer(60, 'Hypertrophy Rest')" class="rounded-xl border border-slate-700 bg-slate-800 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700">60s</button>
+        <button onclick="startPresetTimer(90, '5×5 Rest')" class="rounded-xl border border-slate-700 bg-slate-800 py-2 text-xs font-bold text-slate-200 hover:bg-slate-700">90s</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="startOrResumeTimer()" class="col-span-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 py-2.5 text-sm font-bold text-slate-950 shadow-lg hover:opacity-95">Start / Resume</button>
+        <button onclick="resetTimer()" class="rounded-xl border border-slate-700 bg-slate-800 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. COMPLETE 6-DAY WORKOUT PLAN (EXACT SPEC + DISC-SAFE SUBSTITUTIONS)
+     *************************************************************************/
+    const WORKOUT_DAYS = [
+      {
+        id: 'day1',
+        shortTitle: 'Day 1',
+        title: 'Day 1 — Strength A (5×5 + Upper)',
+        subtitle: 'Zero axial barbell spine compression • Full pad/chest support',
+        focusTag: '5×5 Lower + Upper Push/Pull',
+        exercises: [
+          {
+            id: 'd1-ex1',
+            name: 'Leg Press (Neutral Pelvis) / Smith Upright Box Squat',
+            originalName: 'Squat (5×5)',
+            status: 'SWAPPED',
+            sets: 5, reps: '5 reps',
+            flareSets: 3, flareReps: '8 light shallow reps',
+            timerPreset: 90,
+            station: '45° Leg Press or Smith + Box',
+            watchCue: 'Keep your tailbone and green lower-back bar glued flat to the pad—stop lowering BEFORE your hips curl under.',
+            biomechanics: 'Eliminates vertical barbell compression on L4–S1 while keeping heavy 5×5 quad and glute stimulus.',
+            cues: [
+              'Feet mid-to-high on sled, knees track smoothly over toes.',
+              'Brace abs 360° before lowering; push evenly through heels and mid-foot.'
+            ],
+            svgType: 'leg_press'
+          },
+          {
+            id: 'd1-ex2',
+            name: 'Dumbbell Bench Press',
+            originalName: 'Dumbbell Bench Press (4×10)',
+            status: 'KEPT',
+            sets: 4, reps: '10 reps',
+            flareSets: 2, flareReps: '10 reps (feet on bench)',
+            timerPreset: 60,
+            station: 'Flat Bench + Dumbbells',
+            watchCue: 'Notice how the torso and green lumbar bar stay flat and still while only the shoulders, elbows, and dumbbells press straight up.',
+            biomechanics: 'Horizontal bench completely supports the spine with zero vertical disc loading.',
+            cues: [
+              'Plant feet flat (or rest feet on bench edge if your lower back feels arched).',
+              'Keep ribs down and natural neutral curve—avoid excessive bridging.'
+            ],
+            svgType: 'db_bench'
+          },
+          {
+            id: 'd1-ex3',
+            name: 'Chest-Supported Incline Dumbbell Row',
+            originalName: 'Dumbbell Row (4×10)',
+            status: 'SWAPPED',
+            sets: 4, reps: '10 reps',
+            flareSets: 2, flareReps: '10 light reps',
+            timerPreset: 60,
+            station: '35–45° Incline Bench + DBs',
+            watchCue: 'Keep your chest locked onto the incline pad—only your shoulder and elbow pull the dumbbell up toward your hip.',
+            biomechanics: 'Removes unsupported bent-over cantilever torque that puts heavy shear stress on L4–L5.',
+            cues: [
+              'Squeeze shoulder blades back at the top for 1 second.',
+              'Lower slowly without letting your lower back round off the pad.'
+            ],
+            svgType: 'chest_supported_row'
+          },
+          {
+            id: 'd1-ex4',
+            name: 'Seated Dumbbell Press',
+            originalName: 'Seated Dumbbell Press (4×10)',
+            status: 'KEPT',
+            sets: 4, reps: '10 reps',
+            flareSets: 2, flareReps: '10 light reps',
+            timerPreset: 60,
+            station: '85° High-Back Bench + DBs',
+            watchCue: 'Your upper back and lower back stay pressed against the upright pad—arms press straight UP without arching your ribs.',
+            biomechanics: 'Upright backrest prevents lumbar hyperextension during overhead pressing.',
+            cues: [
+              'Press slightly in front of ears (scapular plane) for joint comfort.',
+              'Exhale on the press and keep abs gently braced.'
+            ],
+            svgType: 'seated_press'
+          },
+          {
+            id: 'd1-ex5',
+            name: 'Hand-Supported Split Squat',
+            originalName: 'Lunge (4×10)',
+            status: 'SWAPPED',
+            sets: 4, reps: '10 reps / leg',
+            flareSets: 2, flareReps: '8 slow reps / leg',
+            timerPreset: 60,
+            station: 'Rack Upright / Smith Frame',
+            watchCue: 'One hand holds the upright post for balance while the torso and green spine bar drop straight DOWN like an elevator.',
+            biomechanics: 'Eliminates forward lunge deceleration shear and sideways pelvic wobble.',
+            cues: [
+              'Slight 10° forward lean with braced abs and level hips.',
+              'Push straight up through the front foot.'
+            ],
+            svgType: 'split_squat'
+          },
+          {
+            id: 'd1-ex6',
+            name: 'Seated Incline Dumbbell Curl',
+            originalName: 'Dumbbell Curl (3×10)',
+            status: 'SWAPPED',
+            sets: 3, reps: '10 reps',
+            flareSets: 2, flareReps: '10 reps',
+            timerPreset: 60,
+            station: '60° Incline Bench + DBs',
+            watchCue: 'Head, back, and hips stay glued to the bench—ONLY the forearm pivots upward at the elbow joint dot.',
+            biomechanics: 'Locks the spine against an angled pad so you cannot swing or arch your lower back.',
+            cues: [
+              'Keep upper arms pointing straight down the whole set.',
+              'Lower slowly to a full stretch.'
+            ],
+            svgType: 'incline_curl'
+          },
+          {
+            id: 'd1-ex7',
+            name: 'Cable Rope Pushdown',
+            originalName: 'Standing Barbell Tricep Ext. (3×10)',
+            status: 'SWAPPED',
+            sets: 3, reps: '10 reps',
+            flareSets: 2, flareReps: '12 light reps',
+            timerPreset: 60,
+            station: 'High Cable Pulley + Rope',
+            watchCue: 'Stand tall with elbows pinned at your sides—ONLY the forearm pivots down as you spread the rope apart.',
+            biomechanics: 'Replaces standing overhead barbell extension to prevent lumbar hyperextension.',
+            cues: [
+              'Keep ribs stacked directly over pelvis with soft knees.',
+              'Never lean forward over the cable stack.'
+            ],
+            svgType: 'rope_pushdown'
+          },
+          {
+            id: 'd1-ex8',
+            name: 'Leg Press Calf Press / Seated Calf Raise',
+            originalName: 'Calf Raise (3×12)',
+            status: 'SWAPPED',
+            sets: 3, reps: '12 reps',
+            flareSets: 2, flareReps: '12 reps',
+            timerPreset: 60,
+            station: '45° Leg Press or Seated Calf',
+            watchCue: 'Torso and straight leg stay locked in place while ONLY the ankle presses the plate forward and back.',
+            biomechanics: 'Removes heavy standing shoulder-pad axial compression on lumbar discs.',
+            cues: [
+              'Keep knees slightly soft (never hyperextended).',
+              'Pause 1 second at full stretch and full squeeze.'
+            ],
+            svgType: 'calf_press'
+          },
+          {
+            id: 'd1-ex9',
+            name: 'Plank (Hollow / Neutral Spine Brace)',
+            originalName: 'Plank (5 sets × 20s)',
+            status: 'KEPT',
+            sets: 5, reps: '20 sec hold',
+            flareSets: 3, flareReps: '15 sec hold',
+            timerPreset: 20,
+            station: 'Floor Mat Area',
+            watchCue: 'Freeze the straight green line from shoulder through hip to ankle—tuck tailbone slightly and squeeze glutes so hips never sag.',
+            biomechanics: 'Builds 360° isometric core stiffness without bending the lumbar spine.',
+            cues: [
+              'Pull elbows gently toward toes to engage deep abs.',
+              'Breathe steadily behind your brace for 20 seconds.'
+            ],
+            svgType: 'plank'
+          }
+        ]
+      },
+      {
+        id: 'day2',
+        shortTitle: 'Day 2',
+        title: 'Day 2 — Cardio & Disc-Sparing Core',
+        subtitle: 'Zone 2 Disc Hydration • McGill Big 3 & 90-90 Decompression',
+        focusTag: 'Cardio + McGill Big 3 + Decompression',
+        exercises: [
+          {
+            id: 'd2-ex1',
+            name: 'Incline Treadmill Walk / Recumbent Bike',
+            originalName: 'Cardio (20–30 min Zone 2)',
+            status: 'KEPT',
+            sets: 1, reps: '20–30 min Zone 2',
+            flareSets: 1, flareReps: '15–20 min gentle walk',
+            timerPreset: 60,
+            station: 'Treadmill (2–4%) or Recumbent Bike',
+            watchCue: 'Walk tall with a short, brisk stride—legs swing smoothly underneath a completely upright, quiet lower back.',
+            biomechanics: 'Rhythmic walking pumps fluid and nutrients into degenerated discs with zero running impact.',
+            cues: [
+              'Avoid long over-striding steps that twist the pelvis.',
+              'Keep intensity conversational (105–125 BPM).'
+            ],
+            svgType: 'incline_walk'
+          },
+          {
+            id: 'd2-ex2',
+            name: 'McGill Modified Curl-Up',
+            originalName: 'McGill Big 3 (#1)',
+            status: 'KEPT',
+            sets: 3, reps: '10s hold × 3–4/side',
+            flareSets: 2, flareReps: '8s hold × 2/side',
+            timerPreset: 20,
+            station: 'Floor Mat Area',
+            watchCue: 'Hands sit under the natural lower-back arch; lift head and shoulders ONLY 1–2 inches as one rigid block—do NOT curl your back.',
+            biomechanics: 'Strengthens anterior abs with zero lumbar flexion unlike traditional sit-ups or crunches.',
+            cues: [
+              'Keep one knee bent (foot flat) and the other leg straight.',
+              'Switch which knee is bent halfway through the set.'
+            ],
+            svgType: 'mcgill_curlup'
+          },
+          {
+            id: 'd2-ex3',
+            name: 'Side Plank',
+            originalName: 'McGill Big 3 (#2)',
+            status: 'KEPT',
+            sets: 3, reps: '20 sec / side',
+            flareSets: 2, flareReps: '15 sec / side (from knees)',
+            timerPreset: 20,
+            station: 'Floor Mat Area',
+            watchCue: 'Stack elbow directly beneath shoulder and keep the green torso line completely straight without hips dipping toward the mat.',
+            biomechanics: 'Builds quadratus lumborum (QL) and lateral oblique stability to resist side shear.',
+            cues: [
+              'Bend knees to make it gentler on flare-up days.',
+              'Look straight ahead and breathe calmly.'
+            ],
+            svgType: 'side_plank'
+          },
+          {
+            id: 'd2-ex4',
+            name: 'Bird-Dog',
+            originalName: 'McGill Big 3 (#3)',
+            status: 'KEPT',
+            sets: 3, reps: '8 slow reps / side',
+            flareSets: 2, flareReps: '6 slow reps / side',
+            timerPreset: 30,
+            station: 'Floor Mat Area',
+            watchCue: 'Extend opposite arm and leg straight out until parallel to the floor—keep the green lower-back bar totally flat (don’t arch or twist).',
+            biomechanics: 'Activates deep multifidus stabilizers and glutes at low disc compressive load.',
+            cues: [
+              'Kick heel straight back instead of lifting leg high.',
+              'Pause 2 seconds at full reach.'
+            ],
+            svgType: 'bird_dog'
+          },
+          {
+            id: 'd2-ex5',
+            name: 'Dead Bug Heel Slides',
+            originalName: 'Disc-Sparing Core',
+            status: 'KEPT',
+            sets: 3, reps: '8 slow reps / side',
+            flareSets: 2, flareReps: '6 slow reps / side',
+            timerPreset: 30,
+            station: 'Floor Mat Area',
+            watchCue: 'Lower back stays pressed gently against the mat while ONLY one heel slides out along the floor as you exhale.',
+            biomechanics: 'Trains deep transverse abdominis control while the floor fully supports the spine.',
+            cues: [
+              'Stop sliding the heel before your lower back arches off the floor.'
+            ],
+            svgType: 'dead_bug'
+          },
+          {
+            id: 'd2-ex6',
+            name: '90-90 Supine Decompression',
+            originalName: 'Decompression Finish',
+            status: 'KEPT',
+            sets: 1, reps: '2 minutes',
+            flareSets: 2, flareReps: '2 minutes',
+            timerPreset: 60,
+            station: 'Floor Mat + Bench / Box',
+            watchCue: 'Rest calves flat on a bench with hips and knees at 90°. Breathe slowly into your lower ribs as the green spine bar softens.',
+            biomechanics: 'Unloads psoas tension and reduces intradiscal pressure at L4–S1.',
+            cues: [
+              'Inhale 4 seconds, exhale slowly 6–8 seconds.'
+            ],
+            svgType: 'decompression_9090'
+          }
+        ]
+      },
+      {
+        id: 'day3',
+        shortTitle: 'Day 3',
+        title: 'Day 3 — Strength B (5×5 Bench + Pullups/Legs)',
+        subtitle: 'Supported lower-body machines & gravity-assisted spinal traction',
+        focusTag: '5×5 Bench + Pullups + Supported Legs',
+        exercises: [
+          {
+            id: 'd3-ex1',
+            name: 'Bench Press',
+            originalName: 'Bench Press (5×5)',
+            status: 'KEPT',
+            sets: 5, reps: '5 reps',
+            flareSets: 3, flareReps: '8 moderate reps',
+            timerPreset: 90,
+            station: 'Flat Bench / Smith Machine',
+            watchCue: 'Glutes and upper back remain planted on the bench—bar travels straight UP and DOWN with a calm, neutral lower back.',
+            biomechanics: 'Horizontal bench eliminates axial disc compression during heavy 5×5 pressing.',
+            cues: [
+              'Avoid extreme powerlifting lower-back arches.',
+              'Keep feet firmly planted.'
+            ],
+            svgType: 'db_bench'
+          },
+          {
+            id: 'd3-ex2',
+            name: 'Machine Pec Deck',
+            originalName: 'Machine Pec Deck (3×12)',
+            status: 'KEPT',
+            sets: 3, reps: '12 reps',
+            flareSets: 2, flareReps: '12 reps',
+            timerPreset: 60,
+            station: 'Pec Deck Machine',
+            watchCue: 'Back and pelvis stay glued to the vertical pad while arms glide together horizontally at chest height.',
+            biomechanics: 'Full upright back support locks L4–S1 in neutral throughout chest isolation.',
+            cues: [
+              'Set seat height so handles align with mid-chest.'
+            ],
+            svgType: 'pec_deck'
+          },
+          {
+            id: 'd3-ex3',
+            name: 'Leg Extension',
+            originalName: 'Leg Extension (4×10)',
+            status: 'KEPT',
+            sets: 4, reps: '10 reps',
+            flareSets: 2, flareReps: '12 light reps',
+            timerPreset: 60,
+            station: 'Seated Leg Extension Machine',
+            watchCue: 'Torso stays locked against the seat back—ONLY the lower leg extends upward around the knee joint dot.',
+            biomechanics: 'Isolates quadriceps with zero spinal loading.',
+            cues: [
+              'Hold side handles gently so hips do not lift off the seat.'
+            ],
+            svgType: 'leg_ext'
+          },
+          {
+            id: 'd3-ex4',
+            name: 'Seated Leg Curl',
+            originalName: 'Lying Leg Curl (4×10)',
+            status: 'SWAPPED',
+            sets: 4, reps: '10 reps',
+            flareSets: 2, flareReps: '12 light reps',
+            timerPreset: 60,
+            station: 'Seated Leg Curl Machine',
+            watchCue: 'Thigh pad locks legs down and back pad supports the green lumbar bar—ONLY the heels sweep downward.',
+            biomechanics: 'Eliminates prone lying-curl lower-back hyperextension and pelvic tilting.',
+            cues: [
+              'Control the return smoothly without letting hips roll.'
+            ],
+            svgType: 'seated_leg_curl'
+          },
+          {
+            id: 'd3-ex5',
+            name: 'Pullup (Vertical Decompression)',
+            originalName: 'Pullup (4×10)',
+            status: 'KEPT',
+            sets: 4, reps: '10 reps',
+            flareSets: 2, flareReps: '8 assisted reps',
+            timerPreset: 90,
+            station: 'Assisted Pullup or Pullup Bar',
+            watchCue: 'Body glides straight UP and DOWN like on a rail—gravity gently lengthens and decompresses your lower back at the bottom.',
+            biomechanics: 'Provides natural vertical traction for compressed lumbar discs while training lats.',
+            cues: [
+              'Use assisted counterweight if needed to avoid kipping or swinging.'
+            ],
+            svgType: 'pullup'
+          },
+          {
+            id: 'd3-ex6',
+            name: 'Seated Lateral Raise',
+            originalName: 'Seated Lateral Raise (4×10)',
+            status: 'KEPT',
+            sets: 4, reps: '10 reps',
+            flareSets: 2, flareReps: '12 light reps',
+            timerPreset: 60,
+            station: 'High-Back Bench + DBs',
+            watchCue: 'Spine stays pressed against the upright pad—ONLY the arms sweep out and up to shoulder height.',
+            biomechanics: 'Back support eliminates torso momentum and lumbar arching.',
+            cues: [
+              'Raise dumbbells slightly forward of the body (30° scapular plane).'
+            ],
+            svgType: 'lateral_raise'
+          },
+          {
+            id: 'd3-ex7',
+            name: 'Seated Dumbbell Hammer Curls',
+            originalName: 'Dumbbell Hammer Curls (3×10)',
+            status: 'SWAPPED',
+            sets: 3, reps: '10 reps',
+            flareSets: 2, flareReps: '10 reps',
+            timerPreset: 60,
+            station: 'Upright Bench + DBs',
+            watchCue: 'Torso stays quiet against the backrest—ONLY the forearms curl upward with neutral thumbs-up grip.',
+            biomechanics: 'Removes standing lower-back sway during heavier curls.',
+            cues: [
+              'Pin elbows quietly at your sides.'
+            ],
+            svgType: 'incline_curl'
+          },
+          {
+            id: 'd3-ex8',
+            name: 'Rope Extension',
+            originalName: 'Rope Extension (3×10)',
+            status: 'KEPT',
+            sets: 3, reps: '10 reps',
+            flareSets: 2, flareReps: '12 light reps',
+            timerPreset: 60,
+            station: 'High Cable + Rope',
+            watchCue: 'Stand tall with braced abs—forearms pivot straight down past the hips without swaying.',
+            biomechanics: 'Neutral standing cable motion keeps lumbar discs unloaded.',
+            cues: [
+              'Spread rope ends apart at the bottom squeeze.'
+            ],
+            svgType: 'rope_pushdown'
+          },
+          {
+            id: 'd3-ex9',
+            name: 'Plank',
+            originalName: 'Plank (5 sets × 20s)',
+            status: 'KEPT',
+            sets: 5, reps: '20 sec hold',
+            flareSets: 3, flareReps: '15 sec hold',
+            timerPreset: 20,
+            station: 'Floor Mat Area',
+            watchCue: 'Lock the green lumbar bar straight from shoulder to ankle—zero hip sag.',
+            biomechanics: 'Isometric core bracing with zero spinal movement.',
+            cues: [
+              'Glutes squeezed, steady nasal breathing for 20 seconds.'
+            ],
+            svgType: 'plank'
+          }
+        ]
+      },
+      {
+        id: 'day4',
+        shortTitle: 'Day 4',
+        title: 'Day 4 — Cardio & Disc-Sparing Core',
+        subtitle: 'Zero-impact Zone 2 + anti-rotation, glute strength & gentle extension',
+        focusTag: 'Elliptical/Bike + Pallof + Glute + Sphinx',
+        exercises: [
+          {
+            id: 'd4-ex1',
+            name: 'Elliptical / Recumbent Bike',
+            originalName: 'Cardio (20–30 min Zone 2)',
+            status: 'KEPT',
+            sets: 1, reps: '20–30 min Zone 2',
+            flareSets: 1, flareReps: '15–20 min Recumbent Bike',
+            timerPreset: 60,
+            station: 'Elliptical or Recumbent Bike',
+            watchCue: 'Keep your torso upright and avoid hunching over handrails while legs cycle smoothly.',
+            biomechanics: 'Zero vertical impact shock to degenerated lumbar discs.',
+            cues: [
+              'Maintain steady, conversational Zone 2 pacing.'
+            ],
+            svgType: 'incline_walk'
+          },
+          {
+            id: 'd4-ex2',
+            name: 'Cable Pallof Press',
+            originalName: 'Anti-Rotation Core',
+            status: 'KEPT',
+            sets: 3, reps: '10 / side (2s hold)',
+            flareSets: 2, flareReps: '8 / side',
+            timerPreset: 30,
+            station: 'Cable Tower (Chest Height)',
+            watchCue: 'Arms press straight FORWARD and back while your hips and green spine bar refuse to twist toward the cable.',
+            biomechanics: 'Trains obliques to resist rotational shear—the #1 trigger for annular disc stress.',
+            cues: [
+              'Hold 2 full seconds with arms extended straight out.'
+            ],
+            svgType: 'pallof_press'
+          },
+          {
+            id: 'd4-ex3',
+            name: 'Neutral Glute Bridges',
+            originalName: 'Posterior Chain Core',
+            status: 'KEPT',
+            sets: 3, reps: '12 reps (2s pause)',
+            flareSets: 2, flareReps: '10 slow reps',
+            timerPreset: 30,
+            station: 'Floor Mat Area',
+            watchCue: 'Pivot at the HIP joint dot to lift into a straight line from shoulder to knee—STOP before your lower back over-arches.',
+            biomechanics: 'Teaches glutes to share lifting load with the lumbar spine.',
+            cues: [
+              'Drive through heels and keep ribs tucked down.'
+            ],
+            svgType: 'glute_bridge'
+          },
+          {
+            id: 'd4-ex4',
+            name: 'Suitcase Carries',
+            originalName: 'Anti-Lateral-Flexion Core',
+            status: 'KEPT',
+            sets: 3, reps: '30 sec walk / side',
+            flareSets: 2, flareReps: '20 sec light hold / side',
+            timerPreset: 30,
+            station: 'Open Turf + 1 Dumbbell',
+            watchCue: 'Hold ONE dumbbell at your side like a suitcase—keep both shoulders level and the green spine bar perfectly vertical.',
+            biomechanics: 'Strengthens lateral core stability during upright walking with half the load of a two-hand carry.',
+            cues: [
+              'Walk slowly and deliberately; do not lean away from the weight.'
+            ],
+            svgType: 'suitcase_carry'
+          },
+          {
+            id: 'd4-ex5',
+            name: 'Prone Sphinx',
+            originalName: 'Gentle Decompression',
+            status: 'KEPT',
+            sets: 2, reps: '30 sec hold',
+            flareSets: 2, flareReps: '30 sec (pain-free only)',
+            timerPreset: 30,
+            station: 'Floor Mat Area',
+            watchCue: 'Prop gently onto forearms with hips completely relaxed on the mat—stop immediately if you feel any pinching.',
+            biomechanics: 'Gentle passive extension can ease posterior disc pressure when pain-free.',
+            cues: [
+              'If pinching occurs, lie flat over a pillow under your belly instead.'
+            ],
+            svgType: 'sphinx'
+          }
+        ]
+      },
+      {
+        id: 'day5',
+        shortTitle: 'Day 5',
+        title: 'Day 5 — Strength C (5×5 Hinge + Upper/Legs)',
+        subtitle: 'Posterior chain power without deadlift flexion shear',
+        focusTag: '5×5 Hip Hinge + Incline + Lat + Leg Press',
+        exercises: [
+          {
+            id: 'd5-ex1',
+            name: 'Cable Rope Pull-Through / Weighted Glute Bridge / High-Handle Trap Bar',
+            originalName: 'Deadlift (5×5)',
+            status: 'SWAPPED',
+            sets: 5, reps: '5 reps',
+            flareSets: 3, flareReps: '10 light pull-throughs',
+            timerPreset: 90,
+            station: 'Low Cable + Rope (or Trap Bar)',
+            watchCue: 'Hips push backward while the green spine bar stays flat like a board—snap hips FORWARD with glutes, never your lower back.',
+            biomechanics: 'Loads glutes and hamstrings horizontally with near-zero lumbar shear compared to floor barbell deadlifts.',
+            cues: [
+              'Keep arms straight; let your hips do 100% of the work.'
+            ],
+            svgType: 'cable_pullthrough'
+          },
+          {
+            id: 'd5-ex2',
+            name: 'Incline Dumbbell Press',
+            originalName: 'Incline Dumbbell Press (4×10)',
+            status: 'KEPT',
+            sets: 4, reps: '10 reps',
+            flareSets: 2, flareReps: '10 reps',
+            timerPreset: 60,
+            station: '30–45° Incline Bench + DBs',
+            watchCue: 'Backrest cradles your entire spine—press dumbbells smoothly up and down without lifting hips.',
+            biomechanics: 'Full thoracic and lumbar support during upper-chest pressing.',
+            cues: [
+              'Elbows lower at ~45° from your torso.'
+            ],
+            svgType: 'db_bench'
+          },
+          {
+            id: 'd5-ex3',
+            name: 'Seated / Chest-Supported Lateral Raise',
+            originalName: 'Lateral Raise (4×10)',
+            status: 'SWAPPED',
+            sets: 4, reps: '10 reps',
+            flareSets: 2, flareReps: '12 light reps',
+            timerPreset: 60,
+            station: 'High-Back Bench + DBs',
+            watchCue: 'Back stays glued to the pad while arms lift smoothly out to the side.',
+            biomechanics: 'Removes standing hip-hinge momentum and lower-back arching.',
+            cues: [
+              'Lead with elbows to shoulder height only.'
+            ],
+            svgType: 'lateral_raise'
+          },
+          {
+            id: 'd5-ex4',
+            name: 'Lat Pulldown',
+            originalName: 'Lat Pulldown (4×10)',
+            status: 'KEPT',
+            sets: 4, reps: '10 reps',
+            flareSets: 2, flareReps: '10 reps',
+            timerPreset: 60,
+            station: 'Lat Pulldown Station',
+            watchCue: 'Torso stays tall (max 10° lean)—bar pulls DOWN to collarbone while upward cable tension gently decompresses discs.',
+            biomechanics: 'Upward traction unloads compressed lumbar discs on every rep.',
+            cues: [
+              'Do not swing backward using your lower back.'
+            ],
+            svgType: 'lat_pulldown'
+          },
+          {
+            id: 'd5-ex5',
+            name: 'Leg Press (Zero Butt-Wink Cue)',
+            originalName: 'Leg Press (4×10)',
+            status: 'KEPT',
+            sets: 4, reps: '10 reps',
+            flareSets: 2, flareReps: '10 moderate reps',
+            timerPreset: 90,
+            station: '45° Leg Press Machine',
+            watchCue: 'STOP sled descent the exact instant before your tailbone curls off the pad—keep the green lower-back bar flat!',
+            biomechanics: 'Prevents loaded lumbar flexion under heavy leg-press weight.',
+            cues: [
+              'Feet shoulder-width mid-to-high on sled.'
+            ],
+            svgType: 'leg_press'
+          },
+          {
+            id: 'd5-ex6',
+            name: 'Preacher Curl / Seated Curl',
+            originalName: 'EZ Bar Curl (3×10)',
+            status: 'SWAPPED',
+            sets: 3, reps: '10 reps',
+            flareSets: 2, flareReps: '10 reps',
+            timerPreset: 60,
+            station: 'Preacher Pad or Upright Bench',
+            watchCue: 'Upper arms rest solid on the pad—ONLY the forearms curl upward with zero lower-back lean.',
+            biomechanics: 'Eliminates standing sway and lumbar extension.',
+            cues: [
+              'Control the lowering phase smoothly.'
+            ],
+            svgType: 'preacher_curl'
+          },
+          {
+            id: 'd5-ex7',
+            name: 'Skullcrushers',
+            originalName: 'Skullcrushers (3×10)',
+            status: 'KEPT',
+            sets: 3, reps: '10 reps',
+            flareSets: 2, flareReps: '10 reps (feet on bench)',
+            timerPreset: 60,
+            station: 'Flat Bench + EZ Bar/DBs',
+            watchCue: 'Upper arms stay vertical on the flat bench—ONLY the forearms bend at the elbow toward your forehead.',
+            biomechanics: 'Supine bench position completely unloads lumbar discs.',
+            cues: [
+              'Place feet on bench edge if you want extra lower-back flatness.'
+            ],
+            svgType: 'skullcrusher'
+          },
+          {
+            id: 'd5-ex8',
+            name: 'Chest-Supported Incline Shrugs',
+            originalName: 'Dumbbell Shrugs (3×12)',
+            status: 'SWAPPED',
+            sets: 3, reps: '12 reps',
+            flareSets: 2, flareReps: '12 light reps',
+            timerPreset: 60,
+            station: '45–60° Incline Bench + DBs',
+            watchCue: 'Chest rests flat on the incline pad—ONLY shoulders lift straight UP toward your ears and pause 1 second.',
+            biomechanics: 'Prevents heavy standing dumbbells from dragging the torso forward.',
+            cues: [
+              'Keep neck relaxed and eyes looking at the top edge of the bench.'
+            ],
+            svgType: 'incline_shrug'
+          },
+          {
+            id: 'd5-ex9',
+            name: 'Plank',
+            originalName: 'Plank (5 sets × 20s)',
+            status: 'KEPT',
+            sets: 5, reps: '20 sec hold',
+            flareSets: 3, flareReps: '15 sec hold',
+            timerPreset: 20,
+            station: 'Floor Mat Area',
+            watchCue: 'Keep the green spine bar straight from shoulders to ankles—no sagging hips.',
+            biomechanics: 'Builds endurance for a stiff, protected lumbar spine.',
+            cues: [
+              'Glutes squeezed hard for all 20 seconds.'
+            ],
+            svgType: 'plank'
+          }
+        ]
+      },
+      {
+        id: 'day6',
+        shortTitle: 'Day 6',
+        title: 'Day 6 — Cardio & Disc-Sparing Core',
+        subtitle: 'Aerobic recovery walk + McGill Big 3 refresher & decompression',
+        focusTag: 'Incline Walk + McGill Big 3 + 90-90',
+        exercises: [
+          {
+            id: 'd6-ex1',
+            name: 'Incline Treadmill Walk',
+            originalName: 'Cardio (20–30 min Zone 2)',
+            status: 'KEPT',
+            sets: 1, reps: '20–30 min Zone 2',
+            flareSets: 1, flareReps: '15–20 min gentle walk',
+            timerPreset: 60,
+            station: 'Treadmill (2–4% Incline)',
+            watchCue: 'Relaxed upright posture with a shorter brisk stride so hips stay level.',
+            biomechanics: 'Boosts spinal blood flow and flushes stiffness from the lifting week.',
+            cues: [
+              'Keep hands off handrails when comfortable.'
+            ],
+            svgType: 'incline_walk'
+          },
+          {
+            id: 'd6-ex2',
+            name: 'McGill Modified Curl-Up',
+            originalName: 'McGill Big 3 Refresher (#1)',
+            status: 'KEPT',
+            sets: 3, reps: '10s hold × 3–4/side',
+            flareSets: 2, flareReps: '8s hold × 2/side',
+            timerPreset: 20,
+            station: 'Floor Mat Area',
+            watchCue: 'Hands under lower back; lift head and shoulders 1–2 inches as one straight block.',
+            biomechanics: 'Zero lumbar flexion anterior core endurance.',
+            cues: [
+              'Switch bent knee halfway through.'
+            ],
+            svgType: 'mcgill_curlup'
+          },
+          {
+            id: 'd6-ex3',
+            name: 'Side Plank',
+            originalName: 'McGill Big 3 Refresher (#2)',
+            status: 'KEPT',
+            sets: 3, reps: '20 sec / side',
+            flareSets: 2, flareReps: '15 sec / side (knees)',
+            timerPreset: 20,
+            station: 'Floor Mat Area',
+            watchCue: 'Straight line from ear through hip to ankle—hips lifted tall.',
+            biomechanics: 'Lateral lumbar stability without twisting.',
+            cues: [
+              'Breathe evenly through the hold.'
+            ],
+            svgType: 'side_plank'
+          },
+          {
+            id: 'd6-ex4',
+            name: 'Bird-Dog',
+            originalName: 'McGill Big 3 Refresher (#3)',
+            status: 'KEPT',
+            sets: 3, reps: '8 slow reps / side',
+            flareSets: 2, flareReps: '6 slow reps / side',
+            timerPreset: 30,
+            station: 'Floor Mat Area',
+            watchCue: 'Reach opposite arm forward and heel back while keeping the green spine bar level.',
+            biomechanics: 'Activates deep multifidus stabilizers cleanly.',
+            cues: [
+              'Pause 2 seconds at full extension.'
+            ],
+            svgType: 'bird_dog'
+          },
+          {
+            id: 'd6-ex5',
+            name: 'Dead Bug Heel Slides',
+            originalName: 'Anterior Core Control',
+            status: 'KEPT',
+            sets: 3, reps: '8 slow reps / side',
+            flareSets: 2, flareReps: '6 slow reps / side',
+            timerPreset: 30,
+            station: 'Floor Mat Area',
+            watchCue: 'Keep lower back anchored flat while sliding one heel out slowly.',
+            biomechanics: 'Reinforces deep transverse abdominis bracing.',
+            cues: [
+              'Exhale slowly during the slide.'
+            ],
+            svgType: 'dead_bug'
+          },
+          {
+            id: 'd6-ex6',
+            name: '90-90 Supine Decompression',
+            originalName: 'Weekly Recovery Finish',
+            status: 'KEPT',
+            sets: 1, reps: '2 minutes',
+            flareSets: 2, flareReps: '2 minutes',
+            timerPreset: 60,
+            station: 'Floor Mat + Bench / Box',
+            watchCue: 'Calves rest at 90° while deep nasal breathing relaxes the entire lumbar spine.',
+            biomechanics: 'Restores disc comfort and eases psoas tension.',
+            cues: [
+              'Let lower back soften gently into the floor.'
+            ],
+            svgType: 'decompression_9090'
+          }
+        ]
+      }
+    ];
+
+    /*************************************************************************
+     * 2. UPGRADED HIGH-CLARITY ANATOMICAL SVG ANIMATION ENGINE
+     *    - Distinct rounded body segments (capsule silhouettes)
+     *    - Visible joint dots (shoulder, elbow, hip, knee)
+     *    - Bright green neutral-lumbar spine bar
+     *    - Faint dashed ghost outline of start position
+     *    - Clear directional motion arrows + action labels
+     *************************************************************************/
+    function jointDot(cx, cy, color = '#f8fafc', ring = '#0f172a') {
+      return `<circle cx="${cx}" cy="${cy}" r="3.4" fill="${color}" stroke="${ring}" stroke-width="1.3" />`;
+    }
+
+    function arrowBadge(x, y, label, dir = 'up', color = '#38bdf8') {
+      let path = '';
+      if (dir === 'up') path = `M${x} ${y + 12} L${x} ${y - 6} M${x - 4} ${y - 1} L${x} ${y - 6} L${x + 4} ${y - 1}`;
+      if (dir === 'down') path = `M${x} ${y - 6} L${x} ${y + 12} M${x - 4} ${y + 7} L${x} ${y + 12} L${x + 4} ${y + 7}`;
+      if (dir === 'right') path = `M${x - 8} ${y} L${x + 12} ${y} M${x + 7} ${y - 4} L${x + 12} ${y} L${x + 7} ${y + 4}`;
+      if (dir === 'left') path = `M${x + 12} ${y} L${x - 8} ${y} M${x - 3} ${y - 4} L${x - 8} ${y} L${x - 3} ${y + 4}`;
+      if (dir === 'hold') path = `M${x - 10} ${y} L${x + 10} ${y}`;
+      return `
+        <g class="arrow-cue">
+          <path d="${path}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="${x}" y="${dir === 'up' ? y - 10 : dir === 'down' ? y + 22 : y - 8}" text-anchor="middle" fill="${color}" font-size="7.5" font-weight="800" font-family="Inter, sans-serif">${label}</text>
+        </g>
+      `;
+    }
+
+    function renderBiomechanicalSVG(type) {
+      const header = `
+        <svg viewBox="0 0 280 165" class="h-full w-full select-none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg-${type}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0f172a" />
+              <stop offset="100%" stop-color="#080c15" />
+            </linearGradient>
+          </defs>
+          <rect width="280" height="165" rx="12" fill="url(#bg-${type})" />
+          <!-- Subtle reference grid -->
+          <g stroke="#1e293b" stroke-width="0.6" opacity="0.5">
+            <line x1="0" y1="33" x2="280" y2="33" />
+            <line x1="0" y1="66" x2="280" y2="66" />
+            <line x1="0" y1="99" x2="280" y2="99" />
+            <line x1="0" y1="132" x2="280" y2="132" />
+            <line x1="70" y1="0" x2="70" y2="165" />
+            <line x1="140" y1="0" x2="140" y2="165" />
+            <line x1="210" y1="0" x2="210" y2="165" />
+          </g>
+          <!-- Legend Top Left -->
+          <g transform="translate(8, 8)">
+            <rect width="114" height="18" rx="5" fill="#064e3b" fill-opacity="0.72" stroke="#10b981" stroke-width="0.9" />
+            <rect x="6" y="6" width="12" height="5" rx="2.5" fill="#34d399" />
+            <text x="22" y="12" fill="#a7f3d0" font-size="7.8" font-weight="800" font-family="Inter, sans-serif">LOCKED SPINE BAR</text>
+          </g>
+          <!-- Legend Top Right -->
+          <g transform="translate(184, 8)">
+            <rect width="88" height="18" rx="5" fill="#1e293b" fill-opacity="0.85" stroke="#475569" stroke-width="0.8" />
+            <line x1="6" y1="9" x2="20" y2="9" stroke="#64748b" stroke-width="2" stroke-dasharray="3 2" />
+            <text x="25" y="12" fill="#94a3b8" font-size="7.5" font-weight="700" font-family="Inter, sans-serif">START GHOST</text>
+          </g>
+      `;
+
+      const scenes = {
+        leg_press: `
+          <!-- Floor & Machine Frame -->
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <line x1="48" y1="74" x2="96" y2="132" stroke="#475569" stroke-width="11" stroke-linecap="round" />
+          <line x1="96" y1="132" x2="132" y2="132" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+          <!-- Ghost Start Position (extended leg & sled) -->
+          <g opacity="0.35" stroke="#94a3b8" stroke-dasharray="4 3" fill="none">
+            <line x1="102" y1="120" x2="152" y2="94" stroke-width="8" stroke-linecap="round" />
+            <line x1="152" y1="94" x2="204" y2="68" stroke-width="7" stroke-linecap="round" />
+            <line x1="200" y1="44" x2="220" y2="86" stroke-width="6" stroke-linecap="round" />
+          </g>
+          <!-- Static Head, Torso, Pelvis -->
+          <circle cx="56" cy="58" r="10.5" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="64" y1="68" x2="102" y2="118" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <!-- Green Neutral Lumbar Bar -->
+          <line x1="78" y1="86" x2="102" y2="118" stroke="#10b981" stroke-width="6" stroke-linecap="round" class="spine-bar" />
+          ${jointDot(102, 118, '#34d399')}
+          <!-- Moving Leg & Sled -->
+          <g class="anim-leg-press">
+            <line x1="102" y1="118" x2="152" y2="92" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" />
+            <line x1="152" y1="92" x2="204" y2="68" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+            <line x1="200" y1="44" x2="220" y2="86" stroke="#f59e0b" stroke-width="7" stroke-linecap="round" />
+            <rect x="196" y="60" width="14" height="7" rx="3" fill="#e2e8f0" transform="rotate(-24 203 63)" />
+            ${jointDot(152, 92, '#38bdf8')}
+          </g>
+          ${arrowBadge(182, 42, 'PUSH', 'right', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">STOP BEFORE TAILBONE CURLS OFF PAD</text>
+        `,
+
+        db_bench: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <!-- Bench -->
+          <rect x="44" y="108" width="156" height="9" rx="4.5" fill="#475569" />
+          <rect x="64" y="117" width="9" height="29" fill="#334155" />
+          <rect x="170" y="117" width="9" height="29" fill="#334155" />
+          <!-- Ghost Start Arm -->
+          <g opacity="0.32" stroke="#94a3b8" stroke-dasharray="4 3" fill="none">
+            <line x1="94" y1="96" x2="94" y2="68" stroke-width="9" stroke-linecap="round" />
+            <rect x="80" y="60" width="28" height="9" rx="3" stroke-width="2" />
+          </g>
+          <!-- Static Supine Lifter -->
+          <circle cx="54" cy="95" r="10.5" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="68" y1="99" x2="146" y2="99" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="104" y1="99" x2="146" y2="99" stroke="#10b981" stroke-width="6" stroke-linecap="round" class="spine-bar" />
+          <!-- Legs Planted -->
+          <line x1="146" y1="99" x2="192" y2="103" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round" />
+          <line x1="192" y1="103" x2="196" y2="141" stroke="#94a3b8" stroke-width="9" stroke-linecap="round" />
+          <rect x="192" y="138" width="18" height="6" rx="3" fill="#e2e8f0" />
+          ${jointDot(94, 96, '#cbd5e1')}
+          ${jointDot(146, 99, '#34d399')}
+          ${jointDot(192, 103, '#94a3b8')}
+          <!-- Moving Pressing Arm + Dumbbell -->
+          <g class="anim-bench">
+            <line x1="94" y1="96" x2="94" y2="62" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" />
+            <rect x="76" y="51" width="36" height="10" rx="4" fill="#f59e0b" stroke="#fbbf24" stroke-width="1" />
+            ${jointDot(94, 78, '#38bdf8')}
+          </g>
+          ${arrowBadge(132, 54, 'PRESS', 'up', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">SPINE FLAT ON BENCH • RIBS DOWN</text>
+        `,
+
+        chest_supported_row: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <!-- Incline Bench -->
+          <line x1="80" y1="138" x2="170" y2="66" stroke="#475569" stroke-width="11" stroke-linecap="round" />
+          <line x1="126" y1="102" x2="126" y2="146" stroke="#334155" stroke-width="8" />
+          <!-- Ghost Arm Bottom -->
+          <g opacity="0.32" stroke="#94a3b8" stroke-dasharray="4 3" fill="none">
+            <line x1="154" y1="70" x2="154" y2="116" stroke-width="9" stroke-linecap="round" />
+          </g>
+          <!-- Static Chest-Down Lifter -->
+          <circle cx="180" cy="48" r="10.5" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="168" y1="58" x2="104" y2="109" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="136" y1="84" x2="104" y2="109" stroke="#10b981" stroke-width="6" stroke-linecap="round" class="spine-bar" />
+          <line x1="104" y1="109" x2="64" y2="141" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" />
+          ${jointDot(154, 70, '#cbd5e1')}
+          ${jointDot(104, 109, '#34d399')}
+          <!-- Moving Rowing Arm + Dumbbell -->
+          <g class="anim-row">
+            <line x1="154" y1="70" x2="154" y2="114" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" />
+            <rect x="139" y="112" width="30" height="9" rx="4" fill="#f59e0b" />
+            ${jointDot(154, 92, '#38bdf8')}
+          </g>
+          ${arrowBadge(118, 66, 'PULL', 'up', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">CHEST GLUED TO PAD • ZERO LUMBAR SHEAR</text>
+        `,
+
+        seated_press: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <!-- High-Back Bench -->
+          <line x1="108" y1="48" x2="102" y2="116" stroke="#475569" stroke-width="11" stroke-linecap="round" />
+          <line x1="102" y1="116" x2="156" y2="116" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+          <line x1="124" y1="116" x2="124" y2="146" stroke="#334155" stroke-width="8" />
+          <!-- Ghost Start -->
+          <g opacity="0.32" stroke="#94a3b8" stroke-dasharray="4 3" fill="none">
+            <line x1="124" y1="68" x2="128" y2="46" stroke-width="9" stroke-linecap="round" />
+          </g>
+          <!-- Static Seated Lifter -->
+          <circle cx="122" cy="44" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="121" y1="56" x2="116" y2="108" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="118" y1="80" x2="116" y2="108" stroke="#10b981" stroke-width="6" stroke-linecap="round" class="spine-bar" />
+          <line x1="116" y1="108" x2="164" y2="108" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round" />
+          <line x1="164" y1="108" x2="164" y2="141" stroke="#94a3b8" stroke-width="9" stroke-linecap="round" />
+          ${jointDot(116, 108, '#34d399')}
+          ${jointDot(164, 108, '#94a3b8')}
+          <!-- Pressing Arm -->
+          <g class="anim-press">
+            <line x1="124" y1="66" x2="128" y2="42" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+            <rect x="114" y="34" width="28" height="8.5" rx="3.5" fill="#f59e0b" />
+            ${jointDot(124, 66, '#cbd5e1')}
+          </g>
+          ${arrowBadge(162, 54, 'PRESS', 'up', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">85° BACKREST • DO NOT ARCH LOWER BACK</text>
+        `,
+
+        split_squat: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <!-- Support Upright Post -->
+          <line x1="196" y1="24" x2="196" y2="146" stroke="#475569" stroke-width="8" />
+          <!-- Ghost Top Torso -->
+          <g opacity="0.28" stroke="#94a3b8" stroke-dasharray="4 3" fill="none">
+            <line x1="126" y1="48" x2="122" y2="88" stroke-width="11" stroke-linecap="round" />
+          </g>
+          <!-- Vertical Elevator Drop -->
+          <g class="anim-split">
+            <circle cx="126" cy="36" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+            <line x1="126" y1="48" x2="122" y2="88" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+            <line x1="124" y1="68" x2="122" y2="88" stroke="#10b981" stroke-width="6" stroke-linecap="round" class="spine-bar" />
+            <!-- Hand holding post -->
+            <line x1="128" y1="58" x2="193" y2="66" stroke="#38bdf8" stroke-width="7.5" stroke-linecap="round" />
+            <!-- Legs -->
+            <line x1="122" y1="88" x2="158" y2="108" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" />
+            <line x1="158" y1="108" x2="158" y2="141" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" />
+            <line x1="122" y1="88" x2="86" y2="112" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" />
+            <line x1="86" y1="112" x2="72" y2="141" stroke="#94a3b8" stroke-width="9" stroke-linecap="round" />
+            ${jointDot(122, 88, '#34d399')}
+            ${jointDot(158, 108, '#38bdf8')}
+          </g>
+          ${arrowBadge(76, 62, 'DROP', 'down', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">HAND SUPPORTED • STRAIGHT DOWN ELEVATOR</text>
+        `,
+
+        incline_curl: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <line x1="88" y1="48" x2="114" y2="116" stroke="#475569" stroke-width="11" stroke-linecap="round" />
+          <line x1="114" y1="116" x2="164" y2="116" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+          <line x1="134" y1="116" x2="134" y2="146" stroke="#334155" stroke-width="8" />
+          <!-- Static Lifter -->
+          <circle cx="98" cy="44" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="102" y1="56" x2="124" y2="108" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="112" y1="80" x2="124" y2="108" stroke="#10b981" stroke-width="6" stroke-linecap="round" class="spine-bar" />
+          <line x1="124" y1="108" x2="168" y2="108" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round" />
+          <line x1="168" y1="108" x2="168" y2="141" stroke="#94a3b8" stroke-width="9" stroke-linecap="round" />
+          <!-- Upper arm static -->
+          <line x1="112" y1="68" x2="112" y2="102" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+          <!-- Ghost Forearm -->
+          <line x1="112" y1="102" x2="144" y2="102" stroke="#64748b" stroke-width="7" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.4" />
+          <!-- Moving Forearm -->
+          <g style="transform-origin: 112px 102px;" class="anim-curl">
+            <line x1="112" y1="102" x2="146" y2="102" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" />
+            <circle cx="150" cy="102" r="7" fill="#f59e0b" />
+          </g>
+          ${jointDot(112, 102, '#fbbf24')}
+          ${jointDot(124, 108, '#34d399')}
+          ${arrowBadge(158, 70, 'CURL', 'up', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">BACK LOCKED TO PAD • ONLY ELBOW PIVOTS</text>
+        `,
+
+        rope_pushdown: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <rect x="190" y="22" width="14" height="124" rx="4" fill="#334155" />
+          <circle cx="188" cy="30" r="6" fill="#64748b" />
+          <!-- Standing Tall Lifter -->
+          <circle cx="118" cy="38" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="118" y1="50" x2="118" y2="96" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="118" y1="70" x2="118" y2="96" stroke="#10b981" stroke-width="6" stroke-linecap="round" class="spine-bar" />
+          <line x1="118" y1="96" x2="116" y2="141" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round" />
+          <line x1="118" y1="58" x2="122" y2="86" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+          <!-- Ghost Forearm -->
+          <line x1="122" y1="86" x2="154" y2="78" stroke="#64748b" stroke-width="7" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.4" />
+          <g style="transform-origin: 122px 86px;" class="anim-pushdown">
+            <line x1="122" y1="86" x2="156" y2="78" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" />
+            <line x1="156" y1="78" x2="188" y2="30" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="3 2" />
+            <circle cx="158" cy="78" r="5.5" fill="#f59e0b" />
+          </g>
+          ${jointDot(122, 86, '#fbbf24')}
+          ${jointDot(118, 96, '#34d399')}
+          ${arrowBadge(162, 108, 'PUSH', 'down', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">UPRIGHT STANCE • ELBOWS PINNED</text>
+        `,
+
+        calf_press: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <line x1="50" y1="82" x2="96" y2="132" stroke="#475569" stroke-width="11" stroke-linecap="round" />
+          <line x1="96" y1="132" x2="132" y2="132" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+          <circle cx="56" cy="66" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="64" y1="76" x2="102" y2="122" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="78" y1="94" x2="102" y2="122" stroke="#10b981" stroke-width="6" stroke-linecap="round" class="spine-bar" />
+          <line x1="102" y1="122" x2="188" y2="78" stroke="#38bdf8" stroke-width="11" stroke-linecap="round" />
+          <g class="anim-calf">
+            <line x1="188" y1="78" x2="202" y2="56" stroke="#f59e0b" stroke-width="8" stroke-linecap="round" />
+            <line x1="194" y1="42" x2="216" y2="82" stroke="#64748b" stroke-width="6" stroke-linecap="round" />
+          </g>
+          ${jointDot(102, 122, '#34d399')}
+          ${jointDot(188, 78, '#fbbf24')}
+          ${arrowBadge(214, 38, 'PRESS', 'right', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">ZERO SHOULDER AXIAL LOAD</text>
+        `,
+
+        plank: `
+          <line x1="18" y1="136" x2="262" y2="136" stroke="#334155" stroke-width="3.5" />
+          <!-- Solid Rigid Plank Silhouette -->
+          <circle cx="62" cy="96" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="76" y1="100" x2="76" y2="130" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+          <line x1="76" y1="130" x2="104" y2="130" stroke="#38bdf8" stroke-width="8.5" stroke-linecap="round" />
+          <line x1="76" y1="98" x2="156" y2="98" stroke="#cbd5e1" stroke-width="13.5" stroke-linecap="round" />
+          <line x1="156" y1="98" x2="226" y2="128" stroke="#94a3b8" stroke-width="11" stroke-linecap="round" />
+          <!-- Locked Green Spine Bar -->
+          <line x1="108" y1="98" x2="156" y2="98" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" class="spine-bar" />
+          ${jointDot(76, 98, '#38bdf8')}
+          ${jointDot(156, 98, '#34d399')}
+          ${arrowBadge(138, 76, 'HOLD & BRACE', 'hold', '#34d399')}
+          <text x="140" y="155" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">POSTERIOR TILT • GLUTES TIGHT • NO SAG</text>
+        `,
+
+        incline_walk: `
+          <line x1="30" y1="140" x2="250" y2="114" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+          <line x1="202" y1="118" x2="214" y2="54" stroke="#334155" stroke-width="7" stroke-linecap="round" />
+          <circle cx="138" cy="36" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="138" y1="48" x2="136" y2="88" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="137" y1="68" x2="136" y2="88" stroke="#10b981" stroke-width="6" stroke-linecap="round" class="spine-bar" />
+          <g style="transform-origin: 136px 88px;" class="anim-walk-a">
+            <line x1="136" y1="88" x2="122" y2="126" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" />
+          </g>
+          <g style="transform-origin: 136px 88px;" class="anim-walk-b">
+            <line x1="136" y1="88" x2="152" y2="122" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" />
+          </g>
+          ${jointDot(136, 88, '#34d399')}
+          ${arrowBadge(86, 68, 'ZONE 2', 'right', '#38bdf8')}
+          <text x="140" y="158" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">SHORT BRISK STRIDE • DISC HYDRATION</text>
+        `,
+
+        mcgill_curlup: `
+          <line x1="18" y1="136" x2="262" y2="136" stroke="#334155" stroke-width="3.5" />
+          <!-- Hands under lower back -->
+          <ellipse cx="128" cy="130" rx="16" ry="5" fill="#f59e0b" />
+          <line x1="120" y1="124" x2="156" y2="124" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="156" y1="124" x2="188" y2="92" stroke="#38bdf8" stroke-width="10.5" stroke-linecap="round" />
+          <line x1="188" y1="92" x2="212" y2="130" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+          <line x1="156" y1="124" x2="236" y2="128" stroke="#94a3b8" stroke-width="9.5" stroke-linecap="round" />
+          <!-- Rigid Upper Torso Lift -->
+          <g style="transform-origin: 120px 124px;" class="anim-curlup">
+            <line x1="120" y1="124" x2="72" y2="119" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+            <circle cx="58" cy="117" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          </g>
+          <line x1="104" y1="122" x2="144" y2="124" stroke="#10b981" stroke-width="6" stroke-linecap="round" class="spine-bar" />
+          ${jointDot(156, 124, '#34d399')}
+          ${arrowBadge(60, 84, '1-2" LIFT', 'up', '#38bdf8')}
+          <text x="140" y="155" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">HANDS UNDER ARCH • NO CHIN TUCK</text>
+        `,
+
+        side_plank: `
+          <line x1="18" y1="136" x2="262" y2="136" stroke="#334155" stroke-width="3.5" />
+          <circle cx="64" cy="84" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="78" y1="90" x2="78" y2="130" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+          <line x1="78" y1="90" x2="156" y2="108" stroke="#cbd5e1" stroke-width="14" stroke-linecap="round" />
+          <line x1="156" y1="108" x2="224" y2="128" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round" />
+          <line x1="112" y1="98" x2="156" y2="108" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" class="spine-bar" />
+          ${jointDot(78, 90, '#38bdf8')}
+          ${jointDot(156, 108, '#34d399')}
+          ${arrowBadge(152, 74, 'HOLD HIGH', 'up', '#34d399')}
+          <text x="140" y="155" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">STRAIGHT LINE • QL LATERAL STABILIZER</text>
+        `,
+
+        bird_dog: `
+          <line x1="18" y1="136" x2="262" y2="136" stroke="#334155" stroke-width="3.5" />
+          <!-- Static Base Arm & Knee -->
+          <line x1="100" y1="88" x2="100" y2="130" stroke="#64748b" stroke-width="8.5" stroke-linecap="round" />
+          <line x1="168" y1="88" x2="168" y2="130" stroke="#64748b" stroke-width="9.5" stroke-linecap="round" />
+          <line x1="168" y1="130" x2="196" y2="130" stroke="#64748b" stroke-width="8.5" stroke-linecap="round" />
+          <!-- Static Flat Spine -->
+          <circle cx="80" cy="80" r="9.5" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="94" y1="88" x2="170" y2="88" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="130" y1="88" x2="170" y2="88" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" class="spine-bar" />
+          <!-- Moving Arm & Leg -->
+          <g style="transform-origin: 98px 88px;" class="anim-bd-arm">
+            <line x1="98" y1="88" x2="98" y2="128" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" />
+          </g>
+          <g style="transform-origin: 170px 88px;" class="anim-bd-leg">
+            <line x1="170" y1="88" x2="170" y2="128" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" />
+          </g>
+          ${jointDot(98, 88, '#38bdf8')}
+          ${jointDot(170, 88, '#34d399')}
+          ${arrowBadge(52, 84, 'REACH', 'left', '#38bdf8')}
+          ${arrowBadge(228, 84, 'KICK', 'right', '#38bdf8')}
+          <text x="140" y="155" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">LEVEL PELVIS • KICK HEEL STRAIGHT BACK</text>
+        `,
+
+        dead_bug: `
+          <line x1="18" y1="136" x2="262" y2="136" stroke="#334155" stroke-width="3.5" />
+          <circle cx="64" cy="119" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="78" y1="124" x2="152" y2="124" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="112" y1="124" x2="152" y2="124" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" class="spine-bar" />
+          <line x1="92" y1="120" x2="92" y2="78" stroke="#38bdf8" stroke-width="8.5" stroke-linecap="round" />
+          <line x1="152" y1="124" x2="152" y2="90" stroke="#94a3b8" stroke-width="9.5" stroke-linecap="round" />
+          <line x1="152" y1="90" x2="188" y2="90" stroke="#94a3b8" stroke-width="9" stroke-linecap="round" />
+          <g class="anim-db-leg">
+            <line x1="152" y1="124" x2="206" y2="128" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+          </g>
+          ${jointDot(152, 124, '#34d399')}
+          ${arrowBadge(220, 108, 'SLIDE', 'right', '#38bdf8')}
+          <text x="140" y="155" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">LOWER BACK GLUED FLAT • SLOW EXHALE</text>
+        `,
+
+        decompression_9090: `
+          <line x1="18" y1="136" x2="262" y2="136" stroke="#334155" stroke-width="3.5" />
+          <rect x="162" y="92" width="66" height="42" rx="5" fill="#334155" />
+          <circle cx="62" cy="120" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="76" y1="125" x2="154" y2="125" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="112" y1="125" x2="154" y2="125" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" class="spine-bar" />
+          <line x1="154" y1="125" x2="154" y2="86" stroke="#38bdf8" stroke-width="10.5" stroke-linecap="round" />
+          <line x1="154" y1="86" x2="218" y2="86" stroke="#38bdf8" stroke-width="10" stroke-linecap="round" />
+          <circle cx="118" cy="96" r="14" fill="none" stroke="#34d399" stroke-width="2" class="anim-breathe" />
+          ${jointDot(154, 125, '#34d399')}
+          ${jointDot(154, 86, '#38bdf8')}
+          <text x="140" y="155" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">UNLOADED 90-90 • DEEP NASAL BREATHING</text>
+        `,
+
+        pec_deck: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <line x1="108" y1="44" x2="108" y2="116" stroke="#475569" stroke-width="11" stroke-linecap="round" />
+          <line x1="108" y1="116" x2="156" y2="116" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+          <circle cx="122" cy="44" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="122" y1="56" x2="122" y2="108" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="122" y1="80" x2="122" y2="108" stroke="#10b981" stroke-width="6" stroke-linecap="round" class="spine-bar" />
+          <line x1="122" y1="108" x2="164" y2="108" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round" />
+          <line x1="164" y1="108" x2="164" y2="141" stroke="#94a3b8" stroke-width="9" stroke-linecap="round" />
+          <g class="anim-pallof">
+            <line x1="122" y1="70" x2="156" y2="70" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+            <line x1="156" y1="52" x2="156" y2="86" stroke="#f59e0b" stroke-width="6" stroke-linecap="round" />
+          </g>
+          ${jointDot(122, 108, '#34d399')}
+          ${arrowBadge(194, 70, 'SQUEEZE', 'right', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">FULL BACKREST SUPPORT • CHEST FLY</text>
+        `,
+
+        leg_ext: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <line x1="94" y1="48" x2="100" y2="112" stroke="#475569" stroke-width="11" stroke-linecap="round" />
+          <line x1="100" y1="112" x2="156" y2="112" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+          <circle cx="110" cy="46" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="112" y1="58" x2="116" y2="104" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="114" y1="80" x2="116" y2="104" stroke="#10b981" stroke-width="6" stroke-linecap="round" class="spine-bar" />
+          <line x1="116" y1="104" x2="158" y2="104" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round" />
+          <line x1="158" y1="104" x2="158" y2="140" stroke="#64748b" stroke-width="8" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.4" />
+          <g style="transform-origin: 158px 104px;" class="anim-leg-ext">
+            <line x1="158" y1="104" x2="158" y2="140" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+            <circle cx="158" cy="136" r="6" fill="#f59e0b" />
+          </g>
+          ${jointDot(158, 104, '#fbbf24')}
+          ${jointDot(116, 104, '#34d399')}
+          ${arrowBadge(210, 102, 'EXTEND', 'up', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">HIPS PLANTED • ONLY KNEE EXTENDS</text>
+        `,
+
+        seated_leg_curl: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <line x1="94" y1="48" x2="100" y2="112" stroke="#475569" stroke-width="11" stroke-linecap="round" />
+          <line x1="100" y1="112" x2="156" y2="112" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+          <circle cx="110" cy="46" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="112" y1="58" x2="116" y2="104" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="114" y1="80" x2="116" y2="104" stroke="#10b981" stroke-width="6" stroke-linecap="round" class="spine-bar" />
+          <line x1="116" y1="104" x2="158" y2="104" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round" />
+          <rect x="134" y="92" width="18" height="8" rx="4" fill="#f59e0b" />
+          <line x1="158" y1="104" x2="202" y2="104" stroke="#64748b" stroke-width="8" stroke-dasharray="3 3" stroke-linecap="round" opacity="0.4" />
+          <g style="transform-origin: 158px 104px;" class="anim-leg-curl">
+            <line x1="158" y1="104" x2="202" y2="104" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+          </g>
+          ${jointDot(158, 104, '#fbbf24')}
+          ${jointDot(116, 104, '#34d399')}
+          ${arrowBadge(214, 124, 'CURL', 'down', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">SEATED • NO PRONE HYPEREXTENSION</text>
+        `,
+
+        pullup: `
+          <line x1="82" y1="22" x2="198" y2="22" stroke="#64748b" stroke-width="8" stroke-linecap="round" />
+          <g class="anim-pullup">
+            <line x1="126" y1="26" x2="132" y2="62" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" />
+            <circle cx="140" cy="56" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+            <line x1="140" y1="68" x2="140" y2="108" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+            <line x1="140" y1="86" x2="140" y2="108" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" class="spine-bar" />
+            <line x1="140" y1="108" x2="144" y2="144" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" />
+            ${jointDot(140, 108, '#34d399')}
+          </g>
+          ${arrowBadge(86, 84, 'PULL UP', 'up', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">VERTICAL TRACTION • DECOMPRESSES L4-S1</text>
+        `,
+
+        lateral_raise: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <line x1="108" y1="44" x2="108" y2="116" stroke="#475569" stroke-width="11" stroke-linecap="round" />
+          <line x1="108" y1="116" x2="156" y2="116" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+          <circle cx="122" cy="44" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="122" y1="56" x2="122" y2="108" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="122" y1="80" x2="122" y2="108" stroke="#10b981" stroke-width="6" stroke-linecap="round" class="spine-bar" />
+          <line x1="122" y1="108" x2="164" y2="108" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round" />
+          <line x1="164" y1="108" x2="164" y2="141" stroke="#94a3b8" stroke-width="9" stroke-linecap="round" />
+          <g style="transform-origin: 122px 66px;" class="anim-lateral">
+            <line x1="122" y1="66" x2="122" y2="104" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" />
+            <circle cx="122" cy="108" r="6" fill="#f59e0b" />
+          </g>
+          ${jointDot(122, 66, '#fbbf24')}
+          ${jointDot(122, 108, '#34d399')}
+          ${arrowBadge(172, 74, 'RAISE', 'up', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">SEATED • ZERO BACK MOMENTUM</text>
+        `,
+
+        pallof_press: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <rect x="40" y="24" width="14" height="122" rx="4" fill="#334155" />
+          <circle cx="136" cy="38" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="136" y1="50" x2="136" y2="96" stroke="#cbd5e1" stroke-width="13.5" stroke-linecap="round" />
+          <line x1="136" y1="70" x2="136" y2="96" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" class="spine-bar" />
+          <line x1="136" y1="96" x2="132" y2="141" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round" />
+          <g class="anim-pallof">
+            <line x1="136" y1="68" x2="168" y2="68" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+            <line x1="54" y1="68" x2="168" y2="68" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="3 2" />
+            <circle cx="170" cy="68" r="5" fill="#f59e0b" />
+          </g>
+          ${jointDot(136, 96, '#34d399')}
+          ${arrowBadge(214, 68, 'PRESS', 'right', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">ANTI-ROTATION • DO NOT TWIST TORSO</text>
+        `,
+
+        glute_bridge: `
+          <line x1="18" y1="136" x2="262" y2="136" stroke="#334155" stroke-width="3.5" />
+          <circle cx="64" cy="120" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="194" y1="98" x2="216" y2="130" stroke="#94a3b8" stroke-width="9.5" stroke-linecap="round" />
+          <g style="transform-origin: 78px 124px;" class="anim-bridge">
+            <line x1="78" y1="124" x2="148" y2="124" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+            <line x1="112" y1="124" x2="148" y2="124" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" class="spine-bar" />
+            <line x1="148" y1="124" x2="194" y2="98" stroke="#38bdf8" stroke-width="10.5" stroke-linecap="round" />
+            ${jointDot(148, 124, '#34d399')}
+          </g>
+          ${arrowBadge(146, 76, 'HIP UP', 'up', '#38bdf8')}
+          <text x="140" y="155" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">SQUEEZE GLUTES • DO NOT OVER-ARCH</text>
+        `,
+
+        suitcase_carry: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <circle cx="138" cy="36" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="138" y1="48" x2="138" y2="92" stroke="#cbd5e1" stroke-width="13.5" stroke-linecap="round" />
+          <line x1="138" y1="68" x2="138" y2="92" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" class="spine-bar" />
+          <line x1="144" y1="56" x2="156" y2="100" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" />
+          <rect x="144" y="98" width="24" height="9" rx="3.5" fill="#f59e0b" />
+          <g style="transform-origin: 138px 92px;" class="anim-walk-a">
+            <line x1="138" y1="92" x2="126" y2="141" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" />
+          </g>
+          <g style="transform-origin: 138px 92px;" class="anim-walk-b">
+            <line x1="138" y1="92" x2="150" y2="141" stroke="#64748b" stroke-width="10" stroke-linecap="round" />
+          </g>
+          ${jointDot(138, 92, '#34d399')}
+          ${arrowBadge(86, 70, 'WALK TALL', 'right', '#34d399')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">LEVEL SHOULDERS • ZERO SIDE LEAN</text>
+        `,
+
+        sphinx: `
+          <line x1="18" y1="136" x2="262" y2="136" stroke="#334155" stroke-width="3.5" />
+          <line x1="136" y1="128" x2="232" y2="128" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round" />
+          <line x1="78" y1="98" x2="78" y2="130" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+          <line x1="78" y1="130" x2="104" y2="130" stroke="#38bdf8" stroke-width="8.5" stroke-linecap="round" />
+          <circle cx="66" cy="84" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <path d="M 78 98 Q 108 124 136 128" fill="none" stroke="#10b981" stroke-width="7.5" stroke-linecap="round" class="spine-bar" />
+          ${arrowBadge(118, 78, 'RELAX', 'hold', '#34d399')}
+          <text x="140" y="155" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">GENTLE EXTENSION • PAIN-FREE ONLY</text>
+        `,
+
+        cable_pullthrough: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <rect x="40" y="24" width="14" height="122" rx="4" fill="#334155" />
+          <circle cx="56" cy="132" r="6" fill="#f59e0b" />
+          <line x1="148" y1="90" x2="144" y2="141" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round" />
+          <g style="transform-origin: 148px 90px;" class="anim-hinge">
+            <line x1="148" y1="90" x2="152" y2="46" stroke="#cbd5e1" stroke-width="13.5" stroke-linecap="round" />
+            <line x1="148" y1="90" x2="150" y2="66" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" class="spine-bar" />
+            <circle cx="154" cy="36" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+            <line x1="150" y1="54" x2="136" y2="96" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" />
+            <line x1="56" y1="132" x2="136" y2="96" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="3 2" />
+            ${jointDot(148, 90, '#34d399')}
+          </g>
+          ${arrowBadge(204, 72, 'HINGE', 'right', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">HORIZONTAL GLUTE LOAD • ZERO SHEAR</text>
+        `,
+
+        lat_pulldown: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <rect x="100" y="114" width="58" height="9" rx="4.5" fill="#475569" />
+          <line x1="126" y1="123" x2="126" y2="146" stroke="#334155" stroke-width="8" />
+          <circle cx="130" cy="48" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="130" y1="60" x2="128" y2="108" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="129" y1="82" x2="128" y2="108" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" class="spine-bar" />
+          <line x1="128" y1="108" x2="168" y2="108" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round" />
+          <line x1="168" y1="108" x2="168" y2="141" stroke="#94a3b8" stroke-width="9" stroke-linecap="round" />
+          <g class="anim-pulldown">
+            <line x1="106" y1="30" x2="154" y2="30" stroke="#f59e0b" stroke-width="6.5" stroke-linecap="round" />
+            <line x1="130" y1="60" x2="130" y2="30" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" />
+          </g>
+          ${jointDot(128, 108, '#34d399')}
+          ${arrowBadge(74, 52, 'PULL', 'down', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">UPWARD TRACTION • TALL TORSO</text>
+        `,
+
+        preacher_curl: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <line x1="144" y1="70" x2="160" y2="104" stroke="#475569" stroke-width="11" stroke-linecap="round" />
+          <line x1="88" y1="114" x2="130" y2="114" stroke="#475569" stroke-width="10" stroke-linecap="round" />
+          <circle cx="118" cy="54" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="118" y1="66" x2="112" y2="108" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="115" y1="86" x2="112" y2="108" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" class="spine-bar" />
+          <line x1="122" y1="70" x2="154" y2="98" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+          <g style="transform-origin: 154px 98px;" class="anim-curl">
+            <line x1="154" y1="98" x2="186" y2="92" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" />
+            <circle cx="190" cy="91" r="6" fill="#f59e0b" />
+          </g>
+          ${jointDot(154, 98, '#fbbf24')}
+          ${jointDot(112, 108, '#34d399')}
+          ${arrowBadge(204, 68, 'CURL', 'up', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">ARMS SUPPORTED • ZERO SWAY</text>
+        `,
+
+        skullcrusher: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <rect x="44" y="108" width="156" height="9" rx="4.5" fill="#475569" />
+          <line x1="66" y1="117" x2="66" y2="146" stroke="#334155" stroke-width="8" />
+          <line x1="178" y1="117" x2="178" y2="146" stroke="#334155" stroke-width="8" />
+          <circle cx="56" cy="95" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="70" y1="99" x2="148" y2="99" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="106" y1="99" x2="148" y2="99" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" class="spine-bar" />
+          <line x1="148" y1="99" x2="192" y2="103" stroke="#94a3b8" stroke-width="10.5" stroke-linecap="round" />
+          <line x1="192" y1="103" x2="196" y2="141" stroke="#94a3b8" stroke-width="9" stroke-linecap="round" />
+          <line x1="92" y1="96" x2="92" y2="66" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+          <g style="transform-origin: 92px 66px;" class="anim-skull">
+            <line x1="92" y1="66" x2="92" y2="38" stroke="#38bdf8" stroke-width="9" stroke-linecap="round" />
+            <circle cx="92" cy="34" r="6" fill="#f59e0b" />
+          </g>
+          ${jointDot(92, 66, '#fbbf24')}
+          ${jointDot(148, 99, '#34d399')}
+          ${arrowBadge(138, 48, 'EXTEND', 'up', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">SUPINE BENCH • UNLOADED SPINE</text>
+        `,
+
+        incline_shrug: `
+          <line x1="20" y1="146" x2="260" y2="146" stroke="#334155" stroke-width="3" />
+          <line x1="80" y1="138" x2="170" y2="66" stroke="#475569" stroke-width="11" stroke-linecap="round" />
+          <circle cx="180" cy="48" r="10" fill="#94a3b8" stroke="#cbd5e1" stroke-width="1" />
+          <line x1="168" y1="58" x2="104" y2="109" stroke="#cbd5e1" stroke-width="13" stroke-linecap="round" />
+          <line x1="136" y1="84" x2="104" y2="109" stroke="#10b981" stroke-width="6.5" stroke-linecap="round" class="spine-bar" />
+          <line x1="104" y1="109" x2="64" y2="141" stroke="#94a3b8" stroke-width="10" stroke-linecap="round" />
+          <g class="anim-shrug">
+            <line x1="154" y1="70" x2="154" y2="118" stroke="#38bdf8" stroke-width="9.5" stroke-linecap="round" />
+            <rect x="139" y="116" width="30" height="9" rx="4" fill="#f59e0b" />
+          </g>
+          ${jointDot(154, 70, '#fbbf24')}
+          ${arrowBadge(118, 66, 'SHRUG', 'up', '#38bdf8')}
+          <text x="140" y="159" text-anchor="middle" fill="#94a3b8" font-size="8.2" font-weight="700">CHEST SUPPORTED • NO FORWARD SLUMP</text>
+        `
+      };
+
+      return header + (scenes[type] || scenes.plank) + `</svg>`;
+    }
+
+    /*************************************************************************
+     * 3. STATE, PERSISTENCE & ANIMATION CONTROLS
+     *************************************************************************/
+    const STORAGE_KEY = 'spineguard_v2_state';
+    let appState = {
+      activeTab: 'day1',
+      flareUpMode: false,
+      animMode: 'play', // 'play' | 'slow' | 'paused'
+      completedSets: {},
+      exerciseLogs: {},
+      checkIns: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) appState = { ...appState, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+    }
+
+    function setAnimMode(mode) {
+      appState.animMode = mode;
+      saveState();
+      renderCurrentView();
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-msg').textContent = msg;
+      box.classList.remove('opacity-0');
+      box.classList.add('opacity-100');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => {
+        box.classList.add('opacity-0');
+        box.classList.remove('opacity-100');
+      }, 2100);
+    }
+
+    /*************************************************************************
+     * 4. TIMER WITH SVG PROGRESS RING & WEB AUDIO CHIME
+     *************************************************************************/
+    const RING_CIRCUMFERENCE = 326.73;
+    let timerState = { total: 20, remaining: 20, label: 'Plank Hold', running: false, id: null };
+
+    function playChime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        [587.33, 880].forEach((f, i) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, ctx.currentTime + i * 0.16);
+          g.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.16);
+          g.gain.exponentialRampToValueAtTime(0.2, ctx.currentTime + i * 0.16 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.16 + 0.5);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.16);
+          osc.stop(ctx.currentTime + i * 0.16 + 0.55);
+        });
+      } catch (e) {}
+    }
+
+    function fmtTime(s) {
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const f = fmtTime(timerState.remaining);
+      document.getElementById('modal-timer-display').textContent = f;
+      document.getElementById('modal-timer-context').textContent = timerState.label;
+      const offset = timerState.total > 0 ? RING_CIRCUMFERENCE * (1 - timerState.remaining / timerState.total) : 0;
+      document.getElementById('modal-timer-ring').style.strokeDashoffset = offset;
+
+      const bar = document.getElementById('floating-timer-bar');
+      if (timerState.running || timerState.remaining !== timerState.total) {
+        document.getElementById('header-timer-badge').textContent = f;
+        bar.classList.remove('hidden');
+        document.getElementById('floating-timer-display').textContent = f;
+        document.getElementById('floating-timer-label').textContent = timerState.label;
+        document.getElementById('floating-pause-btn').textContent = timerState.running ? 'Pause' : 'Resume';
+      } else {
+        document.getElementById('header-timer-badge').textContent = 'Timer';
+        bar.classList.add('hidden');
+      }
+    }
+
+    function startPresetTimer(sec, label) {
+      clearInterval(timerState.id);
+      timerState = { total: sec, remaining: sec, label: label || 'Timer', running: true, id: null };
+      updateTimerUI();
+      timerState.id = setInterval(() => {
+        if (timerState.remaining > 0) {
+          timerState.remaining -= 1;
+          updateTimerUI();
+          if (timerState.remaining === 0) {
+            clearInterval(timerState.id);
+            timerState.running = false;
+            playChime();
+            showToast(`Done: ${timerState.label}`);
+            updateTimerUI();
+          }
+        }
+      }, 1000);
+    }
+
+    function startOrResumeTimer() {
+      if (timerState.running) return;
+      startPresetTimer(timerState.remaining > 0 ? timerState.remaining : timerState.total, timerState.label);
+    }
+
+    function toggleTimerPause() {
+      if (timerState.running) {
+        clearInterval(timerState.id);
+        timerState.running = false;
+        updateTimerUI();
+      } else {
+        startOrResumeTimer();
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerState.id);
+      timerState.running = false;
+      timerState.remaining = timerState.total;
+      updateTimerUI();
+    }
+
+    function toggleTimerModal(show) {
+      const m = document.getElementById('timer-modal');
+      m.classList.toggle('hidden', !show);
+      m.classList.toggle('flex', show);
+    }
+
+    /*************************************************************************
+     * 5. FLARE-UP, SET TRACKING, LOGGING & RENDERING
+     *************************************************************************/
+    function toggleFlareUpMode() {
+      appState.flareUpMode = !appState.flareUpMode;
+      saveState();
+      updateFlareHeader();
+      renderCurrentView();
+      showToast(appState.flareUpMode ? 'Flare-Up Mode ON — Gentle volume' : 'Standard full-volume mode');
+    }
+
+    function updateFlareHeader() {
+      const dot = document.getElementById('flareup-dot');
+      const label = document.getElementById('flareup-label');
+      const banner = document.getElementById('flareup-banner');
+      if (appState.flareUpMode) {
+        dot.className = 'h-2.5 w-2.5 rounded-full bg-amber-400 animate-pulse';
+        label.textContent = 'Flare-Up ON';
+        banner.classList.remove('hidden');
+      } else {
+        dot.className = 'h-2.5 w-2.5 rounded-full bg-emerald-400';
+        label.textContent = 'Standard Mode';
+        banner.classList.add('hidden');
+      }
+    }
+
+    function toggleSet(exId, idx, total) {
+      if (!Array.isArray(appState.completedSets[exId])) appState.completedSets[exId] = Array(total).fill(false);
+      while (appState.completedSets[exId].length < total) appState.completedSets[exId].push(false);
+      appState.completedSets[exId][idx] = !appState.completedSets[exId][idx];
+      saveState();
+      renderCurrentView();
+    }
+
+    function resetDaySets(dayId) {
+      const day = WORKOUT_DAYS.find(d => d.id === dayId);
+      if (!day) return;
+      day.exercises.forEach(e => delete appState.completedSets[e.id]);
+      saveState();
+      renderCurrentView();
+      showToast(`${day.shortTitle} sets reset`);
+    }
+
+    function updateLog(exId, field, val) {
+      if (!appState.exerciseLogs[exId]) appState.exerciseLogs[exId] = { weight: '', notes: '' };
+      appState.exerciseLogs[exId][field] = val;
+      saveState();
+    }
+
+    function updateCheckIn(dayId, field, val) {
+      if (!appState.checkIns[dayId]) appState.checkIns[dayId] = { pre: 2, post: 2 };
+      appState.checkIns[dayId][field] = Number(val);
+      saveState();
+      renderCurrentView();
+    }
+
+    function getDayStats(day) {
+      let total = 0, done = 0;
+      day.exercises.forEach(ex => {
+        const s = appState.flareUpMode ? ex.flareSets : ex.sets;
+        total += s;
+        const arr = appState.completedSets[ex.id] || [];
+        for (let i = 0; i < s; i++) if (arr[i]) done++;
+      });
+      return { done, total, pct: total ? Math.round((done / total) * 100) : 0 };
+    }
+
+    function switchTab(id) {
+      appState.activeTab = id;
+      saveState();
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderTabs() {
+      document.getElementById('day-tabs-container').innerHTML = WORKOUT_DAYS.map(day => {
+        const active = appState.activeTab === day.id;
+        const st = getDayStats(day);
+        return `
+          <button onclick="switchTab('${day.id}')" class="flex shrink-0 items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-bold transition ${
+            active ? 'bg-emerald-500 text-slate-950 shadow-md' : 'border border-slate-800 bg-slate-900 text-slate-300 hover:text-white'
+          }">
+            <span>${day.shortTitle}</span>
+            <span class="rounded px-1.5 py-0.5 text-[10px] font-extrabold ${active ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-800 text-emerald-300'}">${st.done}/${st.total}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCurrentView() {
+      renderTabs();
+      const day = WORKOUT_DAYS.find(d => d.id === appState.activeTab) || WORKOUT_DAYS[0];
+      const st = getDayStats(day);
+      const checkIn = appState.checkIns[day.id] || { pre: 2, post: 2 };
+      const animClass = appState.animMode === 'paused' ? 'anim-paused' : appState.animMode === 'slow' ? 'anim-slow' : '';
+
+      const cards = day.exercises.map((ex, idx) => {
+        const targetSets = appState.flareUpMode ? ex.flareSets : ex.sets;
+        const targetReps = appState.flareUpMode ? ex.flareReps : ex.reps;
+        const checks = appState.completedSets[ex.id] || [];
+        const log = appState.exerciseLogs[ex.id] || { weight: '', notes: '' };
+        const swapped = ex.status === 'SWAPPED';
+
+        return `
+          <article class="overflow-hidden rounded-2xl border ${swapped ? 'border-cyan-500/30' : 'border-slate-800'} bg-slate-900/90 shadow-lg">
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+              <!-- Animation Panel -->
+              <div class="flex flex-col justify-between border-b border-slate-800 bg-slate-925 p-3 lg:col-span-5 lg:border-b-0 lg:border-r">
+                <div class="aspect-[280/165] w-full overflow-hidden rounded-xl border border-slate-800 ${animClass}">
+                  ${renderBiomechanicalSVG(ex.svgType)}
+                </div>
+
+                <!-- Playback Controls -->
+                <div class="mt-2 flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-1 rounded-lg bg-slate-900 p-0.5 border border-slate-800">
+                    <button onclick="setAnimMode('play')" class="rounded-md px-2 py-1 text-[10px] font-bold ${appState.animMode === 'play' ? 'bg-emerald-500 text-slate-950' : 'text-slate-400 hover:text-white'}">▶ Play</button>
+                    <button onclick="setAnimMode('slow')" class="rounded-md px-2 py-1 text-[10px] font-bold ${appState.animMode === 'slow' ? 'bg-amber-400 text-slate-950' : 'text-slate-400 hover:text-white'}">0.5× Slow</button>
+                    <button onclick="setAnimMode('paused')" class="rounded-md px-2 py-1 text-[10px] font-bold ${appState.animMode === 'paused' ? 'bg-slate-600 text-white' : 'text-slate-400 hover:text-white'}">⏸ Pause</button>
+                  </div>
+                  <button onclick="startPresetTimer(${ex.timerPreset}, '${ex.name.replace(/'/g, "\\'")}'); toggleTimerModal(true);" class="rounded-lg border border-cyan-500/35 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-bold text-cyan-300 hover:bg-cyan-500/20">
+                    ⏱ ${ex.timerPreset}s
+                  </button>
+                </div>
+
+                <!-- Plain-English What to Watch Cue -->
+                <div class="mt-2 rounded-xl border border-emerald-500/25 bg-emerald-950/25 px-3 py-2 text-[11px] leading-relaxed text-emerald-100">
+                  <span class="font-extrabold uppercase tracking-wide text-emerald-400">What to Watch:</span>
+                  ${ex.watchCue}
+                </div>
+              </div>
+
+              <!-- Exercise Details & Tracker -->
+              <div class="flex flex-col justify-between p-4 sm:p-5 lg:col-span-7">
+                <div>
+                  <div class="mb-2 flex flex-wrap items-center gap-2">
+                    <span class="rounded-md bg-slate-800 px-2 py-0.5 text-[11px] font-bold text-slate-300">#${idx + 1}</span>
+                    ${swapped
+                      ? `<span class="rounded-md border border-cyan-500/40 bg-cyan-500/15 px-2 py-0.5 text-[10px] font-extrabold text-cyan-300">SWAPPED FOR L4–S1</span>`
+                      : `<span class="rounded-md border border-emerald-500/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-extrabold text-emerald-300">DISC-SAFE ORIGINAL</span>`
+                    }
+                    <span class="ml-auto rounded-lg border border-slate-700 bg-slate-850 px-2.5 py-0.5 text-xs font-extrabold text-white">${targetSets} × ${targetReps}</span>
+                  </div>
+
+                  <h3 class="text-base font-extrabold text-white sm:text-lg">${ex.name}</h3>
+                  ${swapped ? `<p class="text-xs text-slate-400">Replaces: <span class="line-through text-slate-500">${ex.originalName}</span></p>` : ''}
+                  <p class="mt-1 text-[11px] font-medium text-cyan-400">Station: ${ex.station}</p>
+
+                  <p class="mt-2.5 rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs text-slate-300">
+                    <strong class="text-emerald-300">Disc Benefit:</strong> ${ex.biomechanics}
+                  </p>
+
+                  <ul class="mt-2.5 space-y-1 text-xs text-slate-300">
+                    ${ex.cues.map(c => `<li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"></span><span>${c}</span></li>`).join('')}
+                  </ul>
+                </div>
+
+                <!-- Sets & Logger -->
+                <div class="mt-4 border-t border-slate-800/80 pt-3">
+                  <div class="mb-2 flex items-center justify-between text-[11px] font-semibold text-slate-400">
+                    <span>TAP SETS COMPLETED</span>
+                    <span>${checks.filter(Boolean).length} / ${targetSets}</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${Array.from({ length: targetSets }).map((_, sIdx) => `
+                      <button onclick="toggleSet('${ex.id}', ${sIdx}, ${targetSets})" class="h-10 min-w-[52px] flex-1 rounded-xl border text-xs font-bold transition active:scale-95 ${
+                        checks[sIdx] ? 'border-emerald-400 bg-emerald-500 text-slate-950' : 'border-slate-700 bg-slate-800 text-slate-300 hover:bg-slate-750'
+                      }">
+                        ${checks[sIdx] ? `✓ S${sIdx + 1}` : `Set ${sIdx + 1}`}
+                      </button>
+                    `).join('')}
+                  </div>
+
+                  <div class="mt-2.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                    <input type="text" value="${(log.weight || '').replace(/"/g, '&quot;')}" onchange="updateLog('${ex.id}', 'weight', this.value)" placeholder="Load (e.g. 50 lb)" class="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+                    <input type="text" value="${(log.notes || '').replace(/"/g, '&quot;')}" onchange="updateLog('${ex.id}', 'notes', this.value)" placeholder="Seat pin #, pain-free depth, cue..." class="rounded-xl border border-slate-800 bg-slate-950 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none sm:col-span-2" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.getElementById('app-view').innerHTML = `
+        <section class="mb-5 rounded-2xl border border-slate-800 bg-gradient-to-br from-slate-900 to-slate-925 p-4 sm:p-5 shadow-xl">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <span class="rounded-lg bg-emerald-500/15 px-2.5 py-1 text-xs font-bold text-emerald-300">${day.focusTag}</span>
+              <h2 class="mt-2 text-lg font-extrabold text-white sm:text-xl">${day.title}</h2>
+              <p class="text-xs text-slate-400">${day.subtitle}</p>
+            </div>
+            <button onclick="resetDaySets('${day.id}')" class="rounded-xl border border-slate-700 bg-slate-800 px-3 py-2 text-xs font-semibold text-slate-300 hover:border-rose-500/40 hover:text-rose-300">Reset Sets</button>
+          </div>
+
+          <div class="mt-4">
+            <div class="mb-1 flex justify-between text-xs font-semibold">
+              <span class="text-slate-300">Session Progress</span>
+              <span class="text-emerald-400">${st.done} / ${st.total} Sets (${st.pct}%)</span>
+            </div>
+            <div class="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div class="h-full bg-gradient-to-r from-emerald-500 to-cyan-400 transition-all duration-300" style="width:${st.pct}%"></div>
+            </div>
+          </div>
+
+          <!-- Pre/Post Lumbar Stiffness Check-In (1-10) -->
+          <div class="mt-4 grid grid-cols-1 gap-3 border-t border-slate-800/80 pt-3.5 sm:grid-cols-2">
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-slate-300">Pre-Workout Stiffness (1–10)</span>
+                <span class="font-extrabold text-emerald-400">${checkIn.pre}/10</span>
+              </div>
+              <input type="range" min="1" max="10" value="${checkIn.pre}" onchange="updateCheckIn('${day.id}', 'pre', this.value)" class="mt-2 h-1.5 w-full cursor-pointer accent-emerald-400" />
+            </div>
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-slate-300">Post-Workout Stiffness (1–10)</span>
+                <span class="font-extrabold text-cyan-400">${checkIn.post}/10</span>
+              </div>
+              <input type="range" min="1" max="10" value="${checkIn.post}" onchange="updateCheckIn('${day.id}', 'post', this.value)" class="mt-2 h-1.5 w-full cursor-pointer accent-cyan-400" />
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-4">${cards}</section>
+      `;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateFlareHeader();
+      updateTimerUI();
+      renderCurrentView();
+    });
+  </script>
+</body>
+</html>
